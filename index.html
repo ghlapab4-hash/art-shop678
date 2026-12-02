@@ -1,0 +1,2504 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>art shop — ร้านขายไอดีเกมและเติมเกมออนไลน์</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --pink: #ff4f97;
+      --pink-2: #ff78b1;
+      --pink-dark: #d92d75;
+      --pink-bg: #fff5f9;
+      --pink-soft: #ffe3ef;
+      --pink-line: #ffc4de;
+      --ink: #2b1a23;
+      --muted: #7c5c6c;
+      --card: #ffffff;
+      --ok: #159957;
+      --ok-bg: #e7f8ef;
+      --warn: #c77700;
+      --warn-bg: #fff4e0;
+      --bad: #cf2a47;
+      --bad-bg: #ffe7ec;
+      --shadow: 0 10px 30px rgba(255, 79, 151, 0.12);
+      --shadow-lg: 0 18px 45px rgba(43, 26, 35, 0.16);
+    }
+
+    * { box-sizing: border-box; font-family: 'Prompt', sans-serif; }
+    html, body { margin: 0; padding: 0; background: var(--pink-bg); color: var(--ink); min-height: 100vh; }
+
+    .ticker {
+      background: linear-gradient(90deg, #ff4f97, #ff7eb6, #ff4f97);
+      color: #fff;
+      font-size: 0.84rem;
+      font-weight: 500;
+      padding: 6px 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      overflow: hidden;
+    }
+    .ticker-tag {
+      background: rgba(255, 255, 255, 0.24);
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .ticker-track { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: 1; }
+    .sync-pill {
+      background: rgba(255, 255, 255, 0.22);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: #ffffff;
+      border-bottom: 2px solid var(--pink-line);
+      box-shadow: 0 6px 22px rgba(255, 79, 151, 0.1);
+    }
+    .topbar-rect {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .brand-and-auth {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+    }
+    .logo { display: flex; align-items: center; gap: 9px; cursor: pointer; user-select: none; }
+    .logo-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #ff7eb6, #ff3d8b);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.15rem;
+      box-shadow: 0 5px 14px rgba(255, 61, 139, 0.3);
+    }
+    .logo-name { font-weight: 800; font-size: 1.18rem; color: var(--pink); line-height: 1.05; }
+    .logo-sub { font-size: 0.68rem; color: var(--muted); font-weight: 600; }
+
+    .nav-strip {
+      width: 100%;
+      background: #fff7fb;
+      border: 1.5px solid var(--pink-line);
+      border-radius: 14px;
+      padding: 5px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .nav-strip::-webkit-scrollbar { display: none; }
+    .nav-btn {
+      flex: 1 0 auto;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 0.83rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.15s ease;
+      white-space: nowrap;
+      text-align: center;
+    }
+    .nav-btn:hover { background: var(--pink-soft); color: var(--pink-dark); }
+    .nav-btn.active {
+      background: linear-gradient(135deg, #ff68a8, #ff3b88);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(255, 59, 136, 0.25);
+    }
+
+    .auth-box { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .pill-user {
+      background: #fff0f6;
+      border: 1px solid var(--pink-line);
+      color: var(--pink-dark);
+      padding: 6px 10px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .pill-admin {
+      background: #ffe0ee;
+      border: 1px solid var(--pink);
+      color: var(--pink-dark);
+      padding: 6px 10px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.16s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn-pink {
+      background: linear-gradient(135deg, #ff68a8, #ff3b88);
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(255, 59, 136, 0.28);
+    }
+    .btn-pink:hover { filter: brightness(1.04); transform: translateY(-1px); }
+    .btn-pink:disabled { background: #e3cdd6; box-shadow: none; cursor: not-allowed; transform: none; }
+    .btn-soft { background: var(--pink-soft); color: var(--pink-dark); }
+    .btn-soft:hover { background: #ffd1e6; }
+    .btn-outline { background: #fff; color: var(--ink); border: 1.5px solid var(--pink-line); }
+    .btn-outline:hover { border-color: var(--pink); color: var(--pink-dark); }
+    .btn-sm { padding: 6px 10px; font-size: 0.78rem; border-radius: 9px; }
+
+    .page-wrap { max-width: 1180px; margin: 18px auto 60px; padding: 0 16px; }
+    .view { display: none; }
+    .view.active { display: block; animation: popIn 0.2s ease; }
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero {
+      background: linear-gradient(125deg, #ff7bb3 0%, #ff4b93 58%, #ff2e7e 100%);
+      border-radius: 24px;
+      padding: 26px 24px;
+      color: #fff;
+      box-shadow: 0 14px 34px rgba(255, 59, 136, 0.24);
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 18px;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    .hero h1 { margin: 0 0 8px; font-size: 1.75rem; font-weight: 800; }
+    .hero p { margin: 0; opacity: 0.95; font-size: 0.92rem; line-height: 1.55; }
+
+    .hero-stats {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 18px;
+      padding: 14px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .stat-box { background: rgba(255, 255, 255, 0.16); border-radius: 13px; padding: 11px 12px; }
+    .stat-num { font-size: 1.35rem; font-weight: 800; line-height: 1.15; }
+    .stat-lbl { font-size: 0.76rem; opacity: 0.92; margin-top: 2px; }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .section-title { margin: 0; font-size: 1.16rem; font-weight: 800; color: var(--ink); }
+
+    .cats { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+    .cat-pill {
+      border: 1.5px solid var(--pink-line);
+      background: #fff;
+      color: var(--muted);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .cat-pill.active { background: var(--pink); border-color: var(--pink); color: #fff; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+      gap: 18px;
+    }
+    .p-card {
+      background: var(--card);
+      border: 1px solid var(--pink-soft);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: 0.18s ease;
+    }
+    .p-card:hover { transform: translateY(-4px); border-color: var(--pink-line); }
+    .p-banner {
+      height: 132px;
+      background: linear-gradient(135deg, #ffd7e8 0%, #ff8cb9 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      text-align: center;
+      color: #fff;
+      position: relative;
+    }
+    .p-cat-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--pink-dark);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .p-sale-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: #ff2b78;
+      color: #fff;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    }
+    .p-game-label { font-size: 1.05rem; font-weight: 800; text-shadow: 0 2px 8px rgba(185, 25, 92, 0.25); }
+    .p-body { padding: 16px; }
+    .p-title { font-weight: 700; font-size: 1rem; margin-bottom: 10px; line-height: 1.4; }
+    .p-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; gap: 8px; }
+    .p-price-wrap { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+    .p-price { font-size: 1.2rem; font-weight: 800; color: var(--pink); }
+    .p-old-price { font-size: 0.85rem; color: var(--muted); text-decoration: line-through; }
+    .p-stock { font-size: 0.78rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
+    .stock-ok { background: var(--ok-bg); color: var(--ok); }
+    .stock-no { background: var(--bad-bg); color: var(--bad); }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--pink-soft);
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+    .order-card {
+      border: 1px solid var(--pink-line);
+      background: #fffcfe;
+      border-radius: 16px;
+      padding: 13px 15px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .order-card.done-card {
+      opacity: 0.65;
+      background: #faf5f8;
+    }
+    .badge { padding: 4px 11px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
+    .b-wait { background: var(--warn-bg); color: var(--warn); }
+    .b-ok { background: var(--ok-bg); color: var(--ok); }
+
+    .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .c-link {
+      display: block;
+      text-decoration: none;
+      color: #fff;
+      font-weight: 700;
+      padding: 16px 18px;
+      border-radius: 16px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+      gap: 8px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--pink-soft);
+      padding-bottom: 14px;
+    }
+    .admin-tab { display: none; }
+    .admin-tab.active { display: block; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .kpi-card {
+      background: #fff6fa;
+      border: 1.5px solid var(--pink-line);
+      border-radius: 16px;
+      padding: 14px;
+    }
+    .kpi-val { font-size: 1.35rem; font-weight: 800; color: var(--pink); }
+    .kpi-lbl { font-size: 0.8rem; color: var(--muted); font-weight: 600; }
+
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 0.84rem; font-weight: 600; margin-bottom: 5px; color: var(--ink); }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 10px 13px;
+      border: 1.5px solid var(--pink-line);
+      border-radius: 12px;
+      font-size: 0.92rem;
+      background: #fff;
+      color: var(--ink);
+    }
+    .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--pink); }
+
+    .blur-preview {
+      margin-top: 5px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--pink-dark);
+      background: #fff2f8;
+      padding: 5px 10px;
+      border-radius: 8px;
+      display: inline-block;
+    }
+
+    .qr-box {
+      background: #fff4f9;
+      border: 1.5px dashed var(--pink);
+      border-radius: 18px;
+      padding: 16px;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+    .qr-img {
+      max-width: 230px;
+      width: 100%;
+      max-height: 260px;
+      object-fit: contain;
+      border-radius: 14px;
+      border: 2px solid var(--pink-line);
+      background: #fff;
+      padding: 6px;
+      display: block;
+      margin: 8px auto;
+    }
+    .slip-preview {
+      max-width: 190px;
+      max-height: 220px;
+      object-fit: contain;
+      border-radius: 12px;
+      border: 1.5px solid var(--pink-line);
+      margin-top: 8px;
+      display: none;
+    }
+    .verify-badge {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 5px 11px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .v-ok { background: var(--ok-bg); color: var(--ok); }
+    .v-bad { background: var(--bad-bg); color: var(--bad); }
+
+    .stock-quick { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-bottom: 14px; }
+    .stock-input {
+      width: 82px;
+      padding: 6px 8px;
+      border: 1.5px solid var(--pink-line);
+      border-radius: 10px;
+      font-size: 0.85rem;
+      text-align: center;
+      background: #fff;
+    }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th, td { padding: 10px 10px; text-align: left; border-bottom: 1px solid var(--pink-soft); vertical-align: middle; }
+    th { background: #fff0f6; color: var(--pink-dark); font-weight: 700; }
+
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(34, 18, 27, 0.5);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .backdrop.open { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 440px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: #fff;
+      border-radius: 24px;
+      padding: 22px;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--pink-line);
+      animation: popIn 0.18s ease;
+    }
+    .modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+    .modal-title { margin: 0; font-size: 1.12rem; font-weight: 800; color: var(--pink-dark); }
+    .x-btn {
+      border: none;
+      background: var(--pink-soft);
+      color: var(--pink-dark);
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .auth-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: #fff1f7;
+      padding: 5px;
+      border-radius: 14px;
+      margin-bottom: 14px;
+      border: 1px solid var(--pink-line);
+    }
+    .auth-switch-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+    .auth-switch-btn.active {
+      background: var(--pink);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(255, 79, 151, 0.25);
+    }
+    .auth-pane { display: none; }
+    .auth-pane.active { display: block; }
+
+    .toast-wrap {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 120;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 340px;
+    }
+    .toast {
+      background: #2b1a23;
+      color: #fff;
+      padding: 12px 15px;
+      border-radius: 14px;
+      font-size: 0.86rem;
+      font-weight: 500;
+      box-shadow: var(--shadow-lg);
+      border-left: 4px solid var(--pink-2);
+    }
+
+    @media (max-width: 780px) {
+      .hero { grid-template-columns: 1fr; padding: 22px 18px; }
+      .hero h1 { font-size: 1.48rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ticker">
+    <span class="ticker-tag">ประกาศ</span>
+    <div class="ticker-track" id="tickerDisplay">ยินดีต้อนรับสู่ art shop — สมัครสมาชิก เติมเครดิต กรอกโค้ดรับเงิน และสั่งซื้อได้อัตโนมัติ</div>
+    <span class="sync-pill" id="syncStatus">จำรหัส &amp; แอดมินอัตโนมัติ</span>
+  </div>
+
+  <header class="topbar">
+    <div class="topbar-rect">
+      <div class="brand-and-auth">
+        <div class="logo" id="goLogo">
+          <div class="logo-mark">A</div>
+          <div>
+            <div class="logo-name">art shop</div>
+            <div class="logo-sub">GAME ID &amp; TOP-UP STORE</div>
+          </div>
+        </div>
+        <div class="auth-box" id="authBox"></div>
+      </div>
+
+      <nav class="nav-strip">
+        <button type="button" class="nav-btn active" data-view="shop">หน้าร้าน</button>
+        <button type="button" class="nav-btn" data-view="topup">เติมเครดิต / กรอกโค้ด</button>
+        <button type="button" class="nav-btn" data-view="orders">สถานะออเดอร์ (<span id="navOrderCnt">0</span>)</button>
+        <button type="button" class="nav-btn" data-view="contact">ติดต่อร้าน</button>
+        <button type="button" class="nav-btn" id="openAdminBtn" style="display:none;">เมนูหลังบ้าน</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-wrap">
+    <section id="view-shop" class="view active">
+      <div class="hero">
+        <div>
+          <h1 id="heroTitleDisplay">art shop ร้านเกมสายคิวต์</h1>
+          <p id="heroSubDisplay">เลือกไอดีเกม แพ็กเกจเติมเกม หรือกล่องสุ่มได้เลย ระบบอัปเดตสต็อก ออเดอร์ และสมาชิกอัตโนมัติแบบเรียลไทม์</p>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-box">
+            <div class="stat-num" id="statProdCount">0</div>
+            <div class="stat-lbl">รายการสินค้าพร้อมขาย</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num" id="statTotalStock">0</div>
+            <div class="stat-lbl">สต็อกรวมทุกชิ้น</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num" id="statOrderCount">0</div>
+            <div class="stat-lbl">ออเดอร์ในระบบ</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num" id="statMemberCount">0</div>
+            <div class="stat-lbl">สมาชิกในร้าน</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <h2 class="section-title">สินค้าแนะนำในร้าน</h2>
+        <button type="button" class="btn btn-soft btn-sm" id="refreshCentralBtn">รีเฟรชข้อมูล</button>
+      </div>
+      <div class="cats" id="catBar"></div>
+      <div class="grid" id="productGrid"></div>
+    </section>
+
+    <section id="view-topup" class="view">
+      <div class="panel" style="max-width: 520px; margin: 0 auto 18px;">
+        <h2 class="section-title" style="margin-bottom: 6px;">เติมเงินด้วยโค้ด (Gift Code)</h2>
+        <p style="margin: 0 0 14px; color: var(--muted); font-size: 0.88rem;">นำโค้ดเติมเงินจากร้านมากรอกด้านล่าง ต้องใส่โค้ดให้ถูกต้องเท่านั้นจึงจะได้รับเงินเข้ากระเป๋า</p>
+        <div class="field">
+          <label for="redeemCodeInput">กรอกโค้ด</label>
+          <input type="text" id="redeemCodeInput" placeholder="กรอกโค้ด" style="text-transform: uppercase; font-weight: 700;" />
+        </div>
+        <button type="button" class="btn btn-pink" id="redeemCodeBtn" style="width: 100%;">ยืนยันกรอกโค้ดรับเงิน</button>
+      </div>
+
+      <div class="panel" style="max-width: 520px; margin: 0 auto;">
+        <h2 class="section-title" style="margin-bottom: 6px;">เติมเครดิตผ่าน QR Code / สลิป</h2>
+        <p style="margin: 0 0 16px; color: var(--muted); font-size: 0.88rem;">กรอกจำนวนเงินขั้นต่ำ 10 บาท กดเปิด QR Code สแกนโอน แล้วแนบรูปสลิปใหม่ล่าสุดเพื่อยืนยัน</p>
+
+        <div style="background: #fff3f8; border: 1px dashed var(--pink); border-radius: 14px; padding: 12px 14px; margin-bottom: 14px; font-size: 0.88rem;">
+          <strong>บัญชีรับโอนของร้าน:</strong> <span id="paymentInfoDisplay">พร้อมเพย์ / TrueMoney 098***3840 (art shop)</span>
+        </div>
+
+        <div class="field">
+          <label for="topupAmt">จำนวนเงินที่โอน (บาท) — ขั้นต่ำ 10 บาท</label>
+          <input type="number" id="topupAmt" min="10" value="10" placeholder="10" />
+        </div>
+
+        <button type="button" class="btn btn-pink" id="openQrStepBtn" style="width: 100%; margin-bottom: 14px;">เปิดหน้า QR Code เพื่อสแกนโอนเงิน</button>
+
+        <div class="field">
+          <label for="slipFileInput">แนบรูปภาพสลิปโอนเงิน (บังคับสลิปใหม่ล่าสุดเท่านั้น ห้ามใช้สลิปเก่าหรือสลิปซ้ำ)</label>
+          <input type="file" id="slipFileInput" accept="image/*" />
+          <div id="slipCheckStatus"></div>
+          <img id="slipPreviewImg" class="slip-preview" alt="ตัวอย่างสลิป" />
+        </div>
+
+        <button type="button" class="btn btn-pink" id="sendTopupBtn" style="width: 100%;">ยืนยันรูปสลิปและส่งคำขอเติมเครดิต</button>
+      </div>
+    </section>
+
+    <section id="view-orders" class="view">
+      <div class="panel">
+        <h2 class="section-title" style="margin-bottom: 14px;">สถานะคำสั่งซื้อ</h2>
+        <div id="publicOrders"></div>
+      </div>
+    </section>
+
+    <section id="view-contact" class="view">
+      <div class="panel" style="max-width: 640px; margin: 0 auto;">
+        <h2 class="section-title" style="margin-bottom: 6px; text-align: center;">ติดต่อร้าน art shop</h2>
+        <p style="margin: 0 0 18px; color: var(--muted); font-size: 0.9rem; text-align: center;">ทักสอบถามหรือแจ้งปัญหาการใช้งานได้ตามช่องทางด้านล่างครับ (เบอร์โทรเบลออัตโนมัติ 098***3840)</p>
+        <div class="contact-grid" id="contactCardsDisplay"></div>
+      </div>
+    </section>
+
+    <section id="view-admin" class="view">
+      <div class="panel">
+        <div class="section-head">
+          <h2 class="section-title">ศูนย์ควบคุมหลังบ้านร้านเกม (art shop)</h2>
+          <button type="button" class="btn btn-soft btn-sm" data-view="shop">กลับหน้าร้าน</button>
+        </div>
+
+        <div class="tabs">
+          <button type="button" class="btn btn-pink btn-sm active" data-atab="dash">1. ภาพรวมยอดขาย</button>
+          <button type="button" class="btn btn-soft btn-sm" data-atab="prod">2. สินค้า &amp; สต็อก</button>
+          <button type="button" class="btn btn-soft btn-sm" data-atab="sale">3. ลดราคา &amp; แฟลชเซล</button>
+          <button type="button" class="btn btn-soft btn-sm" data-atab="ord">4. ออเดอร์ &amp; สลิป (ทำแล้วจบ)</button>
+          <button type="button" class="btn btn-soft btn-sm" data-atab="codes">5. โค้ดเติมเงิน &amp; โค้ดลด</button>
+          <button type="button" class="btn btn-soft btn-sm" data-atab="mem">6. สมาชิก &amp; แอดมิน</button>
+          <button type="button" class="btn btn-soft btn-sm" data-atab="cfg">7. ตั้งค่าร้าน &amp; QR Code</button>
+        </div>
+
+        <div id="atab-dash" class="admin-tab active">
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-val" id="kpiTotalSales">฿0</div>
+              <div class="kpi-lbl">ยอดขายรวมทั้งหมด</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-val" id="kpiTotalTopup">฿0</div>
+              <div class="kpi-lbl">ยอดเติมเงินที่อนุมัติแล้ว</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-val" id="kpiPendingTasks">0</div>
+              <div class="kpi-lbl">งานค้าง (ออเดอร์+สลิป)</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-val" id="kpiActiveCodes">0</div>
+              <div class="kpi-lbl">โค้ดเติมเงินที่พร้อมใช้</div>
+            </div>
+          </div>
+          <div style="background:#fff7fb; border:1px solid var(--pink-line); border-radius:16px; padding:14px;">
+            <strong style="display:block; margin-bottom:8px; color:var(--pink-dark);">ทางลัดจัดการร้านด่วน</strong>
+            <div class="stock-quick" style="margin-bottom:0;">
+              <button type="button" class="btn btn-pink btn-sm" id="quickGoProdBtn">+ เพิ่มสินค้าใหม่</button>
+              <button type="button" class="btn btn-soft btn-sm" id="quickGoCodesBtn">+ สร้างโค้ดเติมเงิน</button>
+              <button type="button" class="btn btn-soft btn-sm" id="quickGoQrBtn">ใส่รูป QR Code ร้าน</button>
+              <button type="button" class="btn btn-outline btn-sm" id="bulkAdd10DashBtn">+10 สต็อกทุกชิ้น</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="atab-prod" class="admin-tab">
+          <div style="background: #fff7fb; border: 1px dashed var(--pink); border-radius: 16px; padding: 14px; margin-bottom: 16px;">
+            <strong style="display: block; margin-bottom: 10px; color: var(--pink-dark);">+ เพิ่มสินค้าใหม่ลงร้าน</strong>
+            <div class="field"><input type="text" id="admName" placeholder="ชื่อสินค้า เช่น ไอดีเกมแรงก์สูง พร้อมเล่น" /></div>
+            <div class="field"><input type="text" id="admCat" placeholder="หมวดหมู่ เช่น ไอดีเกม, เติมเกม, กล่องสุ่ม, บัตรเติมเงิน" /></div>
+            <div class="field"><input type="number" id="admPrice" min="1" placeholder="ราคาปกติ (บาท)" /></div>
+            <div class="field"><input type="number" id="admSalePrice" min="0" placeholder="ราคาลดแล้ว (เว้นว่างหรือ 0 หากไม่ลด)" /></div>
+            <div class="field"><input type="number" id="admStock" min="0" placeholder="จำนวนสต็อกเริ่มต้น" /></div>
+            <button type="button" class="btn btn-pink" id="admAddBtn" style="width: 100%;">เพิ่มสินค้าลงร้าน</button>
+          </div>
+
+          <div style="background: #fff9fc; border: 1px solid var(--pink-line); border-radius: 16px; padding: 14px; margin-bottom: 16px;">
+            <strong style="display: block; margin-bottom: 8px; color: var(--pink-dark);">เติมสต็อกด่วนทั้งร้าน</strong>
+            <div class="stock-quick" style="margin-bottom:0;">
+              <button type="button" class="btn btn-soft btn-sm" id="bulkAdd1Btn">+1 สต็อกทุกชิ้น</button>
+              <button type="button" class="btn btn-soft btn-sm" id="bulkAdd5Btn">+5 สต็อกทุกชิ้น</button>
+              <button type="button" class="btn btn-pink btn-sm" id="bulkAdd10Btn">+10 สต็อกทุกชิ้น</button>
+              <button type="button" class="btn btn-outline btn-sm" id="bulkAdd50Btn">+50 สต็อกทุกชิ้น</button>
+            </div>
+          </div>
+
+          <div style="overflow-x: auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th>สินค้า / หมวด</th>
+                  <th>ราคา</th>
+                  <th>สต็อก</th>
+                  <th>จัดการสต็อก</th>
+                  <th>สถานะ / ลบ</th>
+                </tr>
+              </thead>
+              <tbody id="admProdBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="atab-sale" class="admin-tab">
+          <div style="background: #fff7fb; border: 1px solid var(--pink-line); border-radius: 16px; padding: 14px; margin-bottom: 16px;">
+            <strong style="display: block; margin-bottom: 8px; color: var(--pink-dark);">จัดโปรโมชันลดราคาทั้งร้านในปุ่มเดียว</strong>
+            <div class="stock-quick" style="margin-bottom:0;">
+              <button type="button" class="btn btn-pink btn-sm" id="saleAll10Btn">ลดทั้งร้าน -10%</button>
+              <button type="button" class="btn btn-pink btn-sm" id="saleAll20Btn">ลดทั้งร้าน -20%</button>
+              <button type="button" class="btn btn-pink btn-sm" id="saleAll30Btn">ลดทั้งร้าน -30%</button>
+              <button type="button" class="btn btn-pink btn-sm" id="saleAll50Btn">แฟลชเซล -50%</button>
+              <button type="button" class="btn btn-outline btn-sm" id="clearSaleAllBtn">ยกเลิกลดราคาทั้งร้าน</button>
+            </div>
+          </div>
+
+          <div style="overflow-x: auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th>ชื่อสินค้า</th>
+                  <th>ราคาปกติ</th>
+                  <th>ราคาโปรโมชัน</th>
+                  <th>ตั้งราคาลดรายชิ้น</th>
+                </tr>
+              </thead>
+              <tbody id="admSaleBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="atab-ord" class="admin-tab">
+          <div class="section-head">
+            <h3 style="margin: 0; font-size: 1rem;">คำขอเติมเครดิต &amp; ตรวจสลิป (กด "ทำแล้ว" เพื่อจบงาน)</h3>
+            <button type="button" class="btn btn-soft btn-sm" id="cleanDoneTopupBtn">ล้างคำขอที่ทำแล้ว</button>
+          </div>
+          <div id="admTopupList" style="margin-bottom: 20px;"></div>
+
+          <div class="section-head">
+            <h3 style="margin: 0; font-size: 1rem;">รายการสั่งซื้อทั้งหมด (กด "ทำแล้ว" เมื่อจัดส่งเสร็จ)</h3>
+            <button type="button" class="btn btn-soft btn-sm" id="cleanDoneOrderBtn">ล้างออเดอร์ที่ทำแล้ว</button>
+          </div>
+          <div id="admOrderList"></div>
+        </div>
+
+        <div id="atab-codes" class="admin-tab">
+          <div style="background: #fff3f8; border: 2px dashed var(--pink); border-radius: 16px; padding: 14px; margin-bottom: 18px;">
+            <strong style="display: block; margin-bottom: 10px; color: var(--pink-dark);">+ สร้างโค้ดเติมเงิน (ลูกค้ากรอกโค้ดแล้วได้เงินทันที)</strong>
+            <div class="field">
+              <label for="giftCodeInput">รหัสโค้ดเติมเงิน</label>
+              <input type="text" id="giftCodeInput" placeholder="เช่น FREE50, ART100, VIP500" style="text-transform: uppercase;" />
+            </div>
+            <div class="field">
+              <label for="giftAmtInput">จำนวนเงินที่จะได้รับ (บาท)</label>
+              <input type="number" id="giftAmtInput" min="1" placeholder="เช่น 20, 50, 100" />
+            </div>
+            <div class="field">
+              <label for="giftLimitInput">จำนวนคนที่ใช้โค้ดนี้ได้ (ครั้ง)</label>
+              <input type="number" id="giftLimitInput" min="1" value="1" placeholder="1" />
+            </div>
+            <button type="button" class="btn btn-pink" id="addGiftCodeBtn" style="width: 100%;">สร้างโค้ดเติมเงิน</button>
+            <div id="giftCodeListBox" style="margin-top: 12px;"></div>
+          </div>
+
+          <div style="background: #fff7fb; border: 1px dashed var(--pink); border-radius: 16px; padding: 14px;">
+            <strong style="display: block; margin-bottom: 10px; color: var(--pink-dark);">+ สร้างโค้ดส่วนลดตอนซื้อสินค้า</strong>
+            <div class="field">
+              <label for="promoCodeInput">รหัสโค้ดส่วนลด</label>
+              <input type="text" id="promoCodeInput" placeholder="เช่น ART20, SALE50" style="text-transform: uppercase;" />
+            </div>
+            <div class="field">
+              <label for="promoOffInput">ส่วนลด (บาท)</label>
+              <input type="number" id="promoOffInput" min="1" placeholder="เช่น 20, 50" />
+            </div>
+            <button type="button" class="btn btn-pink" id="addPromoBtn" style="width: 100%;">บันทึกโค้ดส่วนลด</button>
+            <div id="promoListBox" style="margin-top: 12px;"></div>
+          </div>
+        </div>
+
+        <div id="atab-mem" class="admin-tab">
+          <h3 style="margin: 0 0 10px; font-size: 1rem;">จัดการสมาชิก เครดิต และสิทธิ์แอดมิน</h3>
+          <div style="overflow-x: auto;">
+            <table>
+              <thead>
+                <tr><th>ชื่อผู้ใช้</th><th>อีเมล</th><th>สิทธิ์</th><th>เครดิต</th><th>จัดการเครดิต / สิทธิ์</th></tr>
+              </thead>
+              <tbody id="admMemBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="atab-cfg" class="admin-tab">
+          <div style="background: #fff3f8; border: 2px dashed var(--pink); border-radius: 16px; padding: 14px; margin-bottom: 18px;">
+            <strong style="display: block; margin-bottom: 8px; color: var(--pink-dark);">ใส่รูปภาพ QR Code รับเงินของร้าน</strong>
+            <div class="field">
+              <label for="adminQrFileInput">เลือกรูปภาพ QR Code จากเครื่องของคุณ</label>
+              <input type="file" id="adminQrFileInput" accept="image/*" />
+            </div>
+            <div id="adminQrPreviewBox" class="qr-box">
+              <span style="font-size: 0.85rem; color: var(--muted);">ยังไม่ได้อัปโหลดรูป QR Code ของร้าน</span>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" id="removeAdminQrBtn">ลบรูป QR Code</button>
+          </div>
+
+          <div style="background: #fff9fc; border: 1px solid var(--pink-line); border-radius: 16px; padding: 14px;">
+            <strong style="display: block; margin-bottom: 10px; color: var(--pink-dark);">ตั้งค่าข้อความหน้าร้าน &amp; ช่องทางติดต่อ (ใส่เบอร์แล้วเบลออัตโนมัติ 098***3840)</strong>
+            <div class="field">
+              <label for="cfgTicker">ข้อความประกาศวิ่งด้านบน</label>
+              <input type="text" id="cfgTicker" />
+            </div>
+            <div class="field">
+              <label for="cfgHeroTitle">หัวข้อแบนเนอร์หลัก</label>
+              <input type="text" id="cfgHeroTitle" />
+            </div>
+            <div class="field">
+              <label for="cfgHeroSub">คำอธิบายแบนเนอร์หลัก</label>
+              <input type="text" id="cfgHeroSub" />
+            </div>
+            <div class="field">
+              <label for="cfgPayment">ข้อมูลบัญชีรับโอน / TrueMoney / เบอร์โทร</label>
+              <input type="text" id="cfgPayment" placeholder="เช่น 0981233840 หรือ TrueMoney 0981233840" />
+              <div id="blurPaymentLive" class="blur-preview">แสดงผลอัตโนมัติ: 098***3840</div>
+            </div>
+            <div class="field">
+              <label for="cfgLine">LINE / เบอร์ติดต่อ</label>
+              <input type="text" id="cfgLine" />
+              <div id="blurLineLive" class="blur-preview">แสดงผลอัตโนมัติ: @artshop</div>
+            </div>
+            <div class="field">
+              <label for="cfgFb">Facebook ร้าน</label>
+              <input type="text" id="cfgFb" />
+            </div>
+            <button type="button" class="btn btn-pink" id="saveStoreCfgBtn" style="width: 100%;">บันทึกการตั้งค่าร้าน</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="backdrop" id="qrPayModal">
+    <div class="modal" style="text-align: center;">
+      <div class="modal-head">
+        <h3 class="modal-title">สแกน QR Code เพื่อชำระเงิน</h3>
+        <button type="button" class="x-btn" data-close="qrPayModal">&times;</button>
+      </div>
+      <div style="background: #fff0f6; border-radius: 14px; padding: 10px; margin-bottom: 12px;">
+        <div style="font-size: 0.85rem; color: var(--muted);">ยอดที่ต้องโอนเข้าบัญชีร้าน</div>
+        <div id="qrPayAmountText" style="font-size: 1.65rem; font-weight: 800; color: var(--pink);">฿10</div>
+        <div id="qrPayAccountText" style="font-size: 0.8rem; color: var(--ink); margin-top: 2px;"></div>
+      </div>
+      <div id="qrModalContent" class="qr-box"></div>
+      <p style="font-size: 0.82rem; color: var(--muted); margin: 0 0 12px;">
+        โอนเสร็จแล้วกดปุ่มด้านล่างเพื่อแนบรูปภาพสลิปใหม่ล่าสุดทันที (ห้ามใช้สลิปเก่าหรือสลิปซ้ำ)
+      </p>
+      <button type="button" class="btn btn-pink" id="qrDoneProceedBtn" style="width: 100%;">โอนแล้ว • ไปแนบรูปสลิปยืนยัน</button>
+    </div>
+  </div>
+
+  <div class="backdrop" id="slipViewModal">
+    <div class="modal" style="text-align: center;">
+      <div class="modal-head">
+        <h3 class="modal-title">ตรวจสอบรูปภาพสลิป</h3>
+        <button type="button" class="x-btn" data-close="slipViewModal">&times;</button>
+      </div>
+      <div id="slipModalMeta" style="font-size: 0.82rem; color: var(--muted); margin-bottom: 10px;"></div>
+      <img id="slipModalImg" style="max-width: 100%; max-height: 62vh; border-radius: 14px; border: 1px solid var(--pink-line);" alt="สลิปโอนเงิน" />
+    </div>
+  </div>
+
+  <div class="backdrop" id="authModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 class="modal-title" id="authModalTitle">เข้าสู่ระบบ / สมัครสมาชิก</h3>
+        <button type="button" class="x-btn" data-close="authModal">&times;</button>
+      </div>
+
+      <div class="auth-switch">
+        <button type="button" class="auth-switch-btn active" id="tabLoginBtn">เข้าสู่ระบบ</button>
+        <button type="button" class="auth-switch-btn" id="tabRegBtn">สมัครสมาชิกใหม่</button>
+      </div>
+
+      <div class="auth-pane active" id="paneLogin">
+        <div class="field">
+          <label for="loginId">ชื่อผู้ใช้ หรือ อีเมล</label>
+          <input type="text" id="loginId" placeholder="กรอกชื่อผู้ใช้ หรือ อีเมล" />
+        </div>
+        <div class="field">
+          <label for="loginPass">รหัสผ่าน</label>
+          <input type="password" id="loginPass" placeholder="กรอกรหัสผ่าน" />
+        </div>
+        <button type="button" class="btn btn-pink" id="doLoginBtn" style="width: 100%; margin-top: 6px;">เข้าสู่ระบบ</button>
+      </div>
+
+      <div class="auth-pane" id="paneRegister">
+        <div class="field">
+          <label for="regName">ชื่อผู้ใช้ (Name)</label>
+          <input type="text" id="regName" placeholder="ตั้งชื่อผู้ใช้ของคุณ" />
+        </div>
+        <div class="field">
+          <label for="regEmail">อีเมล (Email)</label>
+          <input type="email" id="regEmail" placeholder="เช่น name@example.com" />
+        </div>
+        <div class="field">
+          <label for="regPass">รหัสผ่าน (Password)</label>
+          <input type="password" id="regPass" placeholder="ตั้งรหัสผ่าน" />
+        </div>
+        <div class="field">
+          <label for="regPass2">ยืนยันรหัสผ่านอีกครั้ง</label>
+          <input type="password" id="regPass2" placeholder="กรอกรหัสผ่านให้ตรงกันอีกครั้ง" />
+        </div>
+        <button type="button" class="btn btn-pink" id="doRegBtn" style="width: 100%; margin-top: 6px;">สมัครสมาชิกได้เลย</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="backdrop" id="buyModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 class="modal-title" id="buyTitle">สั่งซื้อสินค้า</h3>
+        <button type="button" class="x-btn" data-close="buyModal">&times;</button>
+      </div>
+      <p id="buySub" style="margin: 0 0 14px; color: var(--muted); font-size: 0.9rem;"></p>
+      <div class="field">
+        <label for="buyUid">UID เกม หรือ ข้อมูลรับไอดี</label>
+        <input type="text" id="buyUid" placeholder="กรอก UID หรือชื่อตัวละคร" />
+      </div>
+      <div class="field">
+        <label for="buyQty">จำนวน</label>
+        <input type="number" id="buyQty" min="1" value="1" />
+      </div>
+      <div class="field">
+        <label for="buyPromo">โค้ดส่วนลด (ถ้ามี)</label>
+        <input type="text" id="buyPromo" placeholder="เช่น ART20" />
+      </div>
+      <div class="field">
+        <label for="buyPay">วิธีชำระเงิน</label>
+        <select id="buyPay">
+          <option value="credit">หักเครดิตในบัญชีสมาชิก</option>
+          <option value="direct">สั่งซื้อแบบโอน / แจ้งแอดมิน</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="buyContact">ช่องทางติดต่อกลับ</label>
+        <input type="text" id="buyContact" placeholder="เช่น LINE หรือ Facebook" />
+      </div>
+      <button type="button" class="btn btn-pink" id="confirmBuyBtn" style="width: 100%; margin-top: 6px;">ยืนยันการสั่งซื้อ</button>
+    </div>
+  </div>
+
+  <div class="toast-wrap" id="toastWrap"></div>
+
+  <script>
+    (function () {
+      const FIREBASE_DB_URL = "";
+      const LOCAL_KEY = "artshop_central_state_v8";
+      const SESSION_USER_KEY = "artshop_active_user_v8";
+
+      function readPersistedUser() {
+        try {
+          const fromLocal = localStorage.getItem(SESSION_USER_KEY);
+          if (fromLocal) return fromLocal;
+        } catch (e) {}
+        try {
+          const fromSession = sessionStorage.getItem(SESSION_USER_KEY);
+          if (fromSession) return fromSession;
+        } catch (e) {}
+        return null;
+      }
+
+      function writePersistedUser(username) {
+        const val = username || "";
+        try {
+          if (val) localStorage.setItem(SESSION_USER_KEY, val);
+          else localStorage.removeItem(SESSION_USER_KEY);
+        } catch (e) {}
+        try {
+          if (val) sessionStorage.setItem(SESSION_USER_KEY, val);
+          else sessionStorage.removeItem(SESSION_USER_KEY);
+        } catch (e) {}
+      }
+
+      function formatBlurredPhone(digits) {
+        const clean = String(digits || "").replace(/\D/g, "");
+        if (clean.length >= 7) {
+          return clean.slice(0, 3) + "***" + clean.slice(-4);
+        }
+        if (clean.length > 3) {
+          return clean.slice(0, 3) + "***";
+        }
+        return "***";
+      }
+
+      function maskPhonesInString(raw) {
+        if (!raw) return "098***3840";
+        const str = String(raw);
+        const replaced = str.replace(/0\d[\d\s-]{7,12}\d/g, function (match) {
+          return formatBlurredPhone(match);
+        });
+        const digitsOnly = replaced.replace(/\D/g, "");
+        if (/^[\d\s-]+$/.test(replaced.trim()) && digitsOnly.length >= 7) {
+          return formatBlurredPhone(digitsOnly);
+        }
+        return replaced;
+      }
+
+      const defaultData = {
+        config: {
+          ticker: "ยินดีต้อนรับสู่ art shop — สมัครสมาชิก เติมเครดิต กรอกโค้ดรับเงิน และสั่งซื้อได้อัตโนมัติ",
+          heroTitle: "art shop ร้านเกมสายคิวต์",
+          heroSub: "เลือกไอดีเกม แพ็กเกจเติมเกม หรือกล่องสุ่มได้เลย ระบบอัปเดตสต็อก ออเดอร์ และสมาชิกอัตโนมัติแบบเรียลไทม์",
+          payment: "พร้อมเพย์ / TrueMoney 098***3840 (art shop)",
+          line: "@artshop",
+          fb: "art shop",
+          qrImage: ""
+        },
+        giftCodes: [
+          { code: "ART50", amt: 50, maxUses: 10, usedBy: [] }
+        ],
+        promos: [
+          { code: "ART20", off: 20 }
+        ],
+        usedSlipHashes: [],
+        usedVisualHashes: [],
+        users: [
+          {
+            user: "admin_art",
+            email: "admin@artshop.com",
+            pass: "artshop99",
+            role: "admin",
+            credit: 9999
+          }
+        ],
+        topups: [],
+        orders: [],
+        products: [
+          { id: 101, cat: "เติมเกม", name: "เติมเพชร 500 เพชร (ส่งไว)", price: 149, salePrice: 0, stock: 30, active: true },
+          { id: 102, cat: "เติมเกม", name: "เติมแพ็กเกจรายเดือน คุ้มสุด", price: 179, salePrice: 0, stock: 20, active: true },
+          { id: 103, cat: "ไอดีเกม", name: "ไอดีเกมสกินแรร์ พร้อมเล่น", price: 290, salePrice: 249, stock: 8, active: true },
+          { id: 104, cat: "ไอดีเกม", name: "ไอดีเกมแรงก์สูง ปั้นพร้อมลงแรงก์", price: 450, salePrice: 0, stock: 4, active: true },
+          { id: 105, cat: "บัตรเติมเงิน", name: "บัตรเติมเกมมูลค่า 300 บาท", price: 285, salePrice: 0, stock: 15, active: true },
+          { id: 106, cat: "กล่องสุ่ม", name: "กล่องสุ่มไอดีเกมลุ้นสกินแรร์", price: 59, salePrice: 49, stock: 25, active: true }
+        ]
+      };
+
+      function loadLocal() {
+        try {
+          const raw = localStorage.getItem(LOCAL_KEY);
+          if (!raw) return JSON.parse(JSON.stringify(defaultData));
+          const parsed = JSON.parse(raw);
+          const loadedUsers = Array.isArray(parsed.users) && parsed.users.length
+            ? parsed.users
+            : JSON.parse(JSON.stringify(defaultData.users));
+          if (!loadedUsers.some(function (u) { return u.role === "admin"; })) {
+            loadedUsers.unshift(JSON.parse(JSON.stringify(defaultData.users[0])));
+          }
+          const loadedProducts = Array.isArray(parsed.products) && parsed.products.length
+            ? parsed.products.map(function (p) {
+                return {
+                  id: p.id,
+                  cat: p.cat || "ทั่วไป",
+                  name: p.name,
+                  price: Number(p.price) || 0,
+                  salePrice: Number(p.salePrice) || 0,
+                  stock: Number(p.stock) || 0,
+                  active: p.active !== false
+                };
+              })
+            : JSON.parse(JSON.stringify(defaultData.products));
+
+          return {
+            config: Object.assign({}, defaultData.config, parsed.config || {}),
+            giftCodes: Array.isArray(parsed.giftCodes) ? parsed.giftCodes : JSON.parse(JSON.stringify(defaultData.giftCodes)),
+            promos: Array.isArray(parsed.promos) ? parsed.promos : JSON.parse(JSON.stringify(defaultData.promos)),
+            usedSlipHashes: Array.isArray(parsed.usedSlipHashes) ? parsed.usedSlipHashes : [],
+            usedVisualHashes: Array.isArray(parsed.usedVisualHashes) ? parsed.usedVisualHashes : [],
+            users: loadedUsers,
+            topups: Array.isArray(parsed.topups) ? parsed.topups : [],
+            orders: Array.isArray(parsed.orders) ? parsed.orders : [],
+            products: loadedProducts
+          };
+        } catch (e) {
+          return JSON.parse(JSON.stringify(defaultData));
+        }
+      }
+
+      const initial = loadLocal();
+      const store = {
+        activeCat: "ทั้งหมด",
+        currentUser: readPersistedUser(),
+        buyingId: null,
+        verifiedSlip: null,
+        config: initial.config,
+        giftCodes: initial.giftCodes,
+        promos: initial.promos,
+        usedSlipHashes: initial.usedSlipHashes,
+        usedVisualHashes: initial.usedVisualHashes,
+        users: initial.users,
+        topups: initial.topups,
+        orders: initial.orders,
+        products: initial.products
+      };
+
+      function ensureValidSession() {
+        const savedUser = readPersistedUser();
+        if (savedUser && store.users.some(function (u) { return u.user === savedUser; })) {
+          store.currentUser = savedUser;
+        } else if (store.currentUser && !store.users.some(function (u) { return u.user === store.currentUser; })) {
+          store.currentUser = null;
+          writePersistedUser("");
+        }
+      }
+
+      ensureValidSession();
+
+      function getEffectivePrice(p) {
+        if (p.salePrice && p.salePrice > 0 && p.salePrice < p.price) return Number(p.salePrice);
+        return Number(p.price) || 0;
+      }
+
+      function snapshotCentral() {
+        return {
+          config: store.config,
+          giftCodes: store.giftCodes,
+          promos: store.promos,
+          usedSlipHashes: store.usedSlipHashes,
+          usedVisualHashes: store.usedVisualHashes,
+          users: store.users,
+          topups: store.topups,
+          orders: store.orders,
+          products: store.products,
+          updatedAt: Date.now()
+        };
+      }
+
+      function applyCentral(data) {
+        if (!data || typeof data !== "object") return;
+        if (data.config) store.config = Object.assign({}, store.config, data.config);
+        if (Array.isArray(data.giftCodes)) store.giftCodes = data.giftCodes;
+        if (Array.isArray(data.promos)) store.promos = data.promos;
+        if (Array.isArray(data.usedSlipHashes)) store.usedSlipHashes = data.usedSlipHashes;
+        if (Array.isArray(data.usedVisualHashes)) store.usedVisualHashes = data.usedVisualHashes;
+        if (Array.isArray(data.users) && data.users.length) store.users = data.users;
+        if (Array.isArray(data.topups)) store.topups = data.topups;
+        if (Array.isArray(data.orders)) store.orders = data.orders;
+        if (Array.isArray(data.products) && data.products.length) store.products = data.products;
+        ensureValidSession();
+      }
+
+      function saveAndSync() {
+        ensureValidSession();
+        writePersistedUser(store.currentUser);
+        const snap = snapshotCentral();
+        try {
+          localStorage.setItem(LOCAL_KEY, JSON.stringify(snap));
+        } catch (e) {}
+
+        if (FIREBASE_DB_URL) {
+          const base = FIREBASE_DB_URL.replace(/\/+$/, "");
+          fetch(base + "/artshop.json", {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(snap)
+          }).catch(function () {});
+        }
+      }
+
+      async function pullCentral(showToast) {
+        const pill = document.getElementById("syncStatus");
+        if (!FIREBASE_DB_URL) {
+          pill.textContent = "จำรหัส & แอดมินอัตโนมัติ";
+          return;
+        }
+        pill.textContent = "กำลังซิงก์อัตโนมัติ...";
+        try {
+          const base = FIREBASE_DB_URL.replace(/\/+$/, "");
+          const res = await fetch(base + "/artshop.json?t=" + Date.now());
+          if (!res.ok) throw new Error("fetch failed");
+          const data = await res.json();
+          if (data) {
+            applyCentral(data);
+            localStorage.setItem(LOCAL_KEY, JSON.stringify(snapshotCentral()));
+            render();
+            if (showToast) toast("อัปเดตข้อมูลล่าสุดแล้วครับ");
+          } else {
+            saveAndSync();
+          }
+          pill.textContent = "ซิงก์ส่วนกลางอัตโนมัติ";
+        } catch (e) {
+          pill.textContent = "จำรหัส & แอดมินอัตโนมัติ";
+        }
+      }
+
+      window.addEventListener("storage", function (ev) {
+        if (ev.key === LOCAL_KEY && ev.newValue) {
+          try {
+            applyCentral(JSON.parse(ev.newValue));
+            render();
+          } catch (e) {}
+        }
+        if (ev.key === SESSION_USER_KEY) {
+          ensureValidSession();
+          render();
+        }
+      });
+
+      window.addEventListener("resize", function () {
+        ensureValidSession();
+        renderAuth();
+      });
+
+      document.addEventListener("visibilitychange", function () {
+        if (!document.hidden) {
+          ensureValidSession();
+          renderAuth();
+        }
+      });
+
+      function toast(msg) {
+        const wrap = document.getElementById("toastWrap");
+        const el = document.createElement("div");
+        el.className = "toast";
+        el.textContent = msg;
+        wrap.appendChild(el);
+        setTimeout(function () { el.remove(); }, 3200);
+      }
+
+      function setAuthMode(mode) {
+        const isReg = mode === "register";
+        document.getElementById("tabLoginBtn").classList.toggle("active", !isReg);
+        document.getElementById("tabRegBtn").classList.toggle("active", isReg);
+        document.getElementById("paneLogin").classList.toggle("active", !isReg);
+        document.getElementById("paneRegister").classList.toggle("active", isReg);
+        document.getElementById("authModalTitle").textContent = isReg ? "สมัครสมาชิกใหม่" : "เข้าสู่ระบบ";
+      }
+
+      function openAuthModal(mode) {
+        setAuthMode(mode || "login");
+        document.getElementById("authModal").classList.add("open");
+      }
+
+      function openModal(id) {
+        document.getElementById(id).classList.add("open");
+      }
+
+      function closeModal(id) {
+        document.getElementById(id).classList.remove("open");
+      }
+
+      function getCurrentUserObj() {
+        ensureValidSession();
+        if (!store.currentUser) return null;
+        return store.users.find(function (x) { return x.user === store.currentUser; }) || null;
+      }
+
+      function isAdmin() {
+        const u = getCurrentUserObj();
+        return Boolean(u && u.role === "admin");
+      }
+
+      function switchView(name) {
+        ensureValidSession();
+        if (name === "admin" && !isAdmin()) {
+          openAuthModal("login");
+          toast("กรุณาเข้าสู่ระบบด้วยบัญชีแอดมินก่อนครับ");
+          return;
+        }
+        document.querySelectorAll(".view").forEach(function (v) {
+          v.classList.toggle("active", v.id === "view-" + name);
+        });
+        document.querySelectorAll(".nav-btn[data-view]").forEach(function (b) {
+          b.classList.toggle("active", b.getAttribute("data-view") === name);
+        });
+        const admBtn = document.getElementById("openAdminBtn");
+        if (admBtn) admBtn.classList.toggle("active", name === "admin");
+        render();
+      }
+
+      function switchAdminTab(tabKey) {
+        document.querySelectorAll("[data-atab]").forEach(function (b) {
+          const isMatch = b.getAttribute("data-atab") === tabKey;
+          b.classList.toggle("btn-pink", isMatch);
+          b.classList.toggle("btn-soft", !isMatch);
+        });
+        document.querySelectorAll(".admin-tab").forEach(function (tab) {
+          tab.classList.toggle("active", tab.id === "atab-" + tabKey);
+        });
+      }
+
+      async function computeSha256(arrayBuffer) {
+        if (window.crypto && window.crypto.subtle) {
+          const digest = await window.crypto.subtle.digest("SHA-256", arrayBuffer);
+          return Array.from(new Uint8Array(digest)).map(function (b) {
+            return b.toString(16).padStart(2, "0");
+          }).join("");
+        }
+        const bytes = new Uint8Array(arrayBuffer);
+        let h = 2166136261;
+        for (let i = 0; i < bytes.length; i++) {
+          h ^= bytes[i];
+          h = Math.imul(h, 16777619);
+        }
+        return "fnv_" + (h >>> 0).toString(16) + "_" + bytes.length;
+      }
+
+      function inspectImageVisual(dataUrl) {
+        return new Promise(function (resolve, reject) {
+          const img = new Image();
+          img.onload = function () {
+            const w = img.naturalWidth || img.width;
+            const h = img.naturalHeight || img.height;
+            const canvas = document.createElement("canvas");
+            canvas.width = 16;
+            canvas.height = 16;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, 16, 16);
+            const pixels = ctx.getImageData(0, 0, 16, 16).data;
+            let sum = 0;
+            const grays = [];
+            for (let i = 0; i < pixels.length; i += 4) {
+              const g = Math.round(pixels[i] * 0.299 + pixels[i + 1] * 0.587 + pixels[i + 2] * 0.114);
+              grays.push(g);
+              sum += g;
+            }
+            const avg = sum / grays.length;
+            const bits = grays.map(function (g) { return g >= avg ? "1" : "0"; }).join("");
+
+            const compCanvas = document.createElement("canvas");
+            const scale = Math.min(1, 520 / Math.max(w, h));
+            compCanvas.width = Math.max(1, Math.round(w * scale));
+            compCanvas.height = Math.max(1, Math.round(h * scale));
+            compCanvas.getContext("2d").drawImage(img, 0, 0, compCanvas.width, compCanvas.height);
+            const compressedDataUrl = compCanvas.toDataURL("image/jpeg", 0.72);
+
+            resolve({
+              width: w,
+              height: h,
+              visualHash: bits,
+              compressedDataUrl: compressedDataUrl
+            });
+          };
+          img.onerror = function () {
+            reject(new Error("ไม่สามารถอ่านไฟล์รูปภาพได้"));
+          };
+          img.src = dataUrl;
+        });
+      }
+
+      function hammingDistance(a, b) {
+        if (!a || !b || a.length !== b.length) return 999;
+        let diff = 0;
+        for (let i = 0; i < a.length; i++) {
+          if (a[i] !== b[i]) diff++;
+        }
+        return diff;
+      }
+
+      async function verifyStrictSlipFile(file) {
+        const statusEl = document.getElementById("slipCheckStatus");
+        const prevImg = document.getElementById("slipPreviewImg");
+        store.verifiedSlip = null;
+        prevImg.style.display = "none";
+
+        if (!file) {
+          statusEl.innerHTML = "";
+          return;
+        }
+
+        if (!file.type || !file.type.startsWith("image/")) {
+          statusEl.innerHTML = '<span class="verify-badge v-bad">ไม่ผ่าน: ต้องอัปโหลดไฟล์รูปภาพสลิปเท่านั้น</span>';
+          return;
+        }
+
+        if (file.size < 8 * 1024) {
+          statusEl.innerHTML = '<span class="verify-badge v-bad">ไม่ผ่าน: ไฟล์รูปเล็กผิดปกติ ไม่ใช่สลิปโอนเงินจริง</span>';
+          return;
+        }
+
+        const now = Date.now();
+        const ageMs = now - Number(file.lastModified || 0);
+        const maxAgeMs = 30 * 60 * 1000;
+        if (!file.lastModified || ageMs > maxAgeMs) {
+          statusEl.innerHTML = '<span class="verify-badge v-bad">ไม่ผ่าน: สลิปนี้เป็นสลิปเก่าเกินเวลาที่กำหนด กรุณาโอนใหม่และใช้สลิปล่าสุดเท่านั้น</span>';
+          toast("ปฏิเสธสลิปเก่า! กรุณาใช้สลิปที่โอนใหม่ล่าสุดเท่านั้นครับ");
+          return;
+        }
+
+        const buffer = await file.arrayBuffer();
+        const sha256 = await computeSha256(buffer);
+
+        if (store.usedSlipHashes.includes(sha256)) {
+          statusEl.innerHTML = '<span class="verify-badge v-bad">ไม่ผ่าน: สลิปนี้เคยถูกใช้ในระบบไปแล้ว ห้ามนำสลิปเดิมมาใช้ซ้ำ</span>';
+          toast("ตรวจพบสลิปซ้ำ! สลิปนี้เคยถูกใช้ไปแล้วครับ");
+          return;
+        }
+
+        const dataUrl = await new Promise(function (resolve, reject) {
+          const reader = new FileReader();
+          reader.onload = function () { resolve(reader.result); };
+          reader.onerror = function () { reject(new Error("อ่านไฟล์ไม่สำเร็จ")); };
+          reader.readAsDataURL(file);
+        });
+
+        const info = await inspectImageVisual(dataUrl);
+
+        if (info.width < 220 || info.height < 320) {
+          statusEl.innerHTML = '<span class="verify-badge v-bad">ไม่ผ่าน: ขนาดความละเอียดภาพต่ำเกินไป กรุณาใช้ภาพสลิปต้นฉบับ</span>';
+          return;
+        }
+
+        const isVisuallyDuplicate = store.usedVisualHashes.some(function (oldBits) {
+          return hammingDistance(oldBits, info.visualHash) <= 10;
+        });
+        if (isVisuallyDuplicate) {
+          statusEl.innerHTML = '<span class="verify-badge v-bad">ไม่ผ่าน: ตรวจพบภาพสลิปซ้ำกับรายการที่เคยส่งไปแล้ว ห้ามใช้สลิปซ้ำ</span>';
+          toast("ตรวจพบภาพสลิปซ้ำกับสลิปที่เคยใช้ไปแล้วครับ");
+          return;
+        }
+
+        const fileTimeStr = new Date(file.lastModified).toLocaleString("th-TH");
+        store.verifiedSlip = {
+          sha256: sha256,
+          visualHash: info.visualHash,
+          fileName: file.name,
+          fileTime: fileTimeStr,
+          imageData: info.compressedDataUrl
+        };
+
+        prevImg.src = info.compressedDataUrl;
+        prevImg.style.display = "block";
+        statusEl.innerHTML =
+          '<span class="verify-badge v-ok">ผ่านการตรวจสอบสลิปขั้นสุด • สลิปใหม่ไม่ซ้ำ (' + fileTimeStr + ")</span>";
+        toast("ตรวจสอบสลิปผ่านเรียบร้อย กดส่งคำขอเติมเครดิตได้เลยครับ");
+      }
+
+      function updateBlurPreviews() {
+        const pVal = document.getElementById("cfgPayment").value;
+        const lVal = document.getElementById("cfgLine").value;
+        document.getElementById("blurPaymentLive").textContent = "แสดงผลอัตโนมัติ: " + maskPhonesInString(pVal);
+        document.getElementById("blurLineLive").textContent = "แสดงผลอัตโนมัติ: " + maskPhonesInString(lVal);
+      }
+
+      function renderStoreConfig() {
+        document.getElementById("tickerDisplay").textContent = store.config.ticker;
+        document.getElementById("heroTitleDisplay").textContent = store.config.heroTitle;
+        document.getElementById("heroSubDisplay").textContent = store.config.heroSub;
+
+        const safePayment = maskPhonesInString(store.config.payment);
+        const safeLine = maskPhonesInString(store.config.line);
+        document.getElementById("paymentInfoDisplay").textContent = safePayment;
+
+        const cWrap = document.getElementById("contactCardsDisplay");
+        cWrap.innerHTML =
+          '<a class="c-link" href="https://facebook.com" target="_blank" rel="noopener" style="background: linear-gradient(135deg, #1877f2, #3c8cf8);">Facebook : ' + store.config.fb + "</a>" +
+          '<a class="c-link" href="https://line.me" target="_blank" rel="noopener" style="background: linear-gradient(135deg, #06c755, #18b55e);">LINE / เบอร์ : ' + safeLine + "</a>" +
+          '<a class="c-link" href="https://tiktok.com" target="_blank" rel="noopener" style="background: linear-gradient(135deg, #27272a, #4b4b52);">TikTok : @artshop.game</a>' +
+          '<a class="c-link" href="https://instagram.com" target="_blank" rel="noopener" style="background: linear-gradient(135deg, #ec4899, #f43f5e);">Instagram : @artshop_official</a>';
+
+        document.getElementById("cfgTicker").value = store.config.ticker;
+        document.getElementById("cfgHeroTitle").value = store.config.heroTitle;
+        document.getElementById("cfgHeroSub").value = store.config.heroSub;
+        document.getElementById("cfgPayment").value = store.config.payment;
+        document.getElementById("cfgLine").value = store.config.line;
+        document.getElementById("cfgFb").value = store.config.fb;
+        updateBlurPreviews();
+
+        const adminQrBox = document.getElementById("adminQrPreviewBox");
+        if (store.config.qrImage) {
+          adminQrBox.innerHTML =
+            '<div style="font-size:0.82rem; font-weight:700; color:var(--ok);">บันทึก QR Code ของร้านแล้ว</div>' +
+            '<img src="' + store.config.qrImage + '" class="qr-img" alt="QR Code ร้าน" />';
+        } else {
+          adminQrBox.innerHTML = '<span style="font-size: 0.85rem; color: var(--muted);">ยังไม่ได้อัปโหลดรูป QR Code ของร้าน</span>';
+        }
+      }
+
+      function renderAuth() {
+        const box = document.getElementById("authBox");
+        const adminNavBtn = document.getElementById("openAdminBtn");
+        const u = getCurrentUserObj();
+
+        if (adminNavBtn) adminNavBtn.style.display = isAdmin() ? "inline-flex" : "none";
+
+        if (u) {
+          const badgeClass = u.role === "admin" ? "pill-admin" : "pill-user";
+          const roleText = u.role === "admin" ? "แอดมิน" : "ลูกค้า";
+          box.innerHTML =
+            '<span class="' + badgeClass + '">' + u.user + " (" + roleText + ") • ฿" + u.credit + "</span>" +
+            '<button type="button" class="btn btn-outline btn-sm" id="logoutBtn">ออก</button>';
+          document.getElementById("logoutBtn").addEventListener("click", function () {
+            store.currentUser = null;
+            writePersistedUser("");
+            toast("ออกจากระบบแล้วครับ");
+            switchView("shop");
+          });
+        } else {
+          box.innerHTML =
+            '<button type="button" class="btn btn-soft btn-sm" id="topLoginBtn">เข้าสู่ระบบ</button>' +
+            '<button type="button" class="btn btn-pink btn-sm" id="topRegBtn">สมัครสมาชิก</button>';
+          document.getElementById("topLoginBtn").addEventListener("click", function () {
+            openAuthModal("login");
+          });
+          document.getElementById("topRegBtn").addEventListener("click", function () {
+            openAuthModal("register");
+          });
+        }
+      }
+
+      function renderCats() {
+        const bar = document.getElementById("catBar");
+        const visibleProds = store.products.filter(function (p) { return p.active !== false; });
+        const cats = ["ทั้งหมด"].concat(
+          Array.from(new Set(visibleProds.map(function (p) { return p.cat; })))
+        );
+        bar.innerHTML = "";
+        cats.forEach(function (c) {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "cat-pill" + (store.activeCat === c ? " active" : "");
+          b.textContent = c;
+          b.addEventListener("click", function () {
+            store.activeCat = c;
+            renderProducts();
+            renderCats();
+          });
+          bar.appendChild(b);
+        });
+      }
+
+      function renderProducts() {
+        const grid = document.getElementById("productGrid");
+        const activeList = store.products.filter(function (p) { return p.active !== false; });
+        const list = store.activeCat === "ทั้งหมด"
+          ? activeList
+          : activeList.filter(function (p) { return p.cat === store.activeCat; });
+
+        grid.innerHTML = "";
+        if (!list.length) {
+          grid.innerHTML = '<div class="panel">ยังไม่มีสินค้าในหมวดนี้ครับ</div>';
+          return;
+        }
+
+        list.forEach(function (p) {
+          const out = p.stock <= 0;
+          const finalPrice = getEffectivePrice(p);
+          const hasSale = p.salePrice && p.salePrice > 0 && p.salePrice < p.price;
+          const discPct = hasSale ? Math.round(((p.price - p.salePrice) / p.price) * 100) : 0;
+
+          const card = document.createElement("div");
+          card.className = "p-card";
+
+          card.innerHTML =
+            '<div class="p-banner">' +
+              '<span class="p-cat-badge">' + p.cat + "</span>" +
+              (hasSale ? '<span class="p-sale-badge">ลด ' + discPct + "%</span>" : "") +
+              '<div class="p-game-label">art shop</div>' +
+            "</div>" +
+            '<div class="p-body">' +
+              '<div class="p-title">' + p.name + "</div>" +
+              '<div class="p-row">' +
+                '<div class="p-price-wrap">' +
+                  '<span class="p-price">฿' + finalPrice.toLocaleString() + "</span>" +
+                  (hasSale ? '<span class="p-old-price">฿' + p.price.toLocaleString() + "</span>" : "") +
+                "</div>" +
+                '<span class="p-stock ' + (out ? "stock-no" : "stock-ok") + '">' +
+                  (out ? "สินค้าหมด" : "คงเหลือ " + p.stock + " ชิ้น") +
+                "</span>" +
+              "</div>" +
+            "</div>";
+
+          const bodyEl = card.querySelector(".p-body");
+
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "btn btn-pink";
+          btn.style.width = "100%";
+          btn.disabled = out;
+          btn.textContent = out ? "สินค้าหมดชั่วคราว" : "สั่งซื้อเลย";
+          btn.addEventListener("click", function () {
+            store.buyingId = p.id;
+            document.getElementById("buyTitle").textContent = p.name;
+            document.getElementById("buySub").textContent = "ราคาชิ้นละ ฿" + finalPrice + " • สต็อกคงเหลือ " + p.stock + " ชิ้น";
+            document.getElementById("buyQty").value = "1";
+            document.getElementById("buyQty").max = String(p.stock);
+            document.getElementById("buyPromo").value = "";
+            openModal("buyModal");
+          });
+          bodyEl.appendChild(btn);
+
+          grid.appendChild(card);
+        });
+      }
+
+      function renderAutoStatsAndOrders() {
+        const activeProds = store.products.filter(function (p) { return p.active !== false; });
+        const totalStock = activeProds.reduce(function (sum, item) {
+          return sum + Number(item.stock || 0);
+        }, 0);
+        const pendingOrders = store.orders.filter(function (o) { return !o.done; }).length;
+        const pendingTopups = store.topups.filter(function (t) { return !t.done; }).length;
+
+        document.getElementById("navOrderCnt").textContent = String(pendingOrders);
+        document.getElementById("statProdCount").textContent = String(activeProds.length);
+        document.getElementById("statTotalStock").textContent = String(totalStock);
+        document.getElementById("statOrderCount").textContent = String(store.orders.length);
+        document.getElementById("statMemberCount").textContent = String(store.users.length);
+
+        const totalSales = store.orders.reduce(function (s, o) { return s + Number(o.total || 0); }, 0);
+        const approvedTopups = store.topups.filter(function (t) { return t.done; }).reduce(function (s, t) { return s + Number(t.amt || 0); }, 0);
+        const activeGiftCodes = store.giftCodes.filter(function (g) { return g.usedBy.length < g.maxUses; }).length;
+
+        document.getElementById("kpiTotalSales").textContent = "฿" + totalSales.toLocaleString();
+        document.getElementById("kpiTotalTopup").textContent = "฿" + approvedTopups.toLocaleString();
+        document.getElementById("kpiPendingTasks").textContent = String(pendingOrders + pendingTopups);
+        document.getElementById("kpiActiveCodes").textContent = String(activeGiftCodes);
+
+        const pub = document.getElementById("publicOrders");
+        if (!store.orders.length) {
+          pub.innerHTML = '<p style="color: var(--muted); margin: 0;">ยังไม่มีรายการสั่งซื้อในขณะนี้</p>';
+        } else {
+          pub.innerHTML = store.orders.map(function (o) {
+            return (
+              '<div class="order-card ' + (o.done ? "done-card" : "") + '">' +
+                "<div>" +
+                  "<strong>" + o.code + "</strong> • " + o.item + " (x" + o.qty + ") = <strong>฿" + o.total + "</strong>" +
+                  '<div style="font-size: 0.82rem; color: var(--muted);">UID: ' + o.uid + " • ผู้สั่ง: " + o.buyer + "</div>" +
+                "</div>" +
+                '<span class="badge ' + (o.done ? "b-ok" : "b-wait") + '">' +
+                  (o.done ? "ทำแล้ว • จัดส่งสำเร็จ" : "รอดำเนินการ") +
+                "</span>" +
+              "</div>"
+            );
+          }).join("");
+        }
+
+        const admTop = document.getElementById("admTopupList");
+        if (!store.topups.length) {
+          admTop.innerHTML = '<p style="color: var(--muted); font-size: 0.88rem;">ยังไม่มีคำขอเติมเครดิต</p>';
+        } else {
+          admTop.innerHTML = "";
+          store.topups.forEach(function (t) {
+            const row = document.createElement("div");
+            row.className = "order-card " + (t.done ? "done-card" : "");
+            row.innerHTML =
+              "<div>" +
+                "<strong>" + t.user + "</strong> แจ้งเติม <strong>฿" + t.amt + "</strong>" +
+                '<div style="font-size: 0.8rem; color: var(--muted);">' + (t.note || "ผ่านการตรวจรูปสลิป") + "</div>" +
+              "</div>";
+
+            const right = document.createElement("div");
+            right.style.display = "flex";
+            right.style.gap = "6px";
+            right.style.alignItems = "center";
+
+            if (t.slipImage) {
+              const viewSlipBtn = document.createElement("button");
+              viewSlipBtn.type = "button";
+              viewSlipBtn.className = "btn btn-outline btn-sm";
+              viewSlipBtn.textContent = "ดูรูปสลิป";
+              viewSlipBtn.addEventListener("click", function () {
+                document.getElementById("slipModalMeta").textContent = "ผู้โอน: " + t.user + " • ยอด ฿" + t.amt + " • " + (t.note || "");
+                document.getElementById("slipModalImg").src = t.slipImage;
+                openModal("slipViewModal");
+              });
+              right.appendChild(viewSlipBtn);
+            }
+
+            if (t.done) {
+              const doneTag = document.createElement("span");
+              doneTag.className = "badge b-ok";
+              doneTag.textContent = "ทำแล้ว";
+              right.appendChild(doneTag);
+            } else {
+              const b = document.createElement("button");
+              b.type = "button";
+              b.className = "btn btn-pink btn-sm";
+              b.textContent = "ทำแล้ว (อนุมัติเครดิต)";
+              b.addEventListener("click", function () {
+                const mem = store.users.find(function (x) { return x.user === t.user; });
+                if (mem) mem.credit += t.amt;
+                t.done = true;
+                saveAndSync();
+                toast("ทำรายการเติมเครดิต ฿" + t.amt + " ให้ " + t.user + " เสร็จแล้ว");
+                render();
+              });
+              right.appendChild(b);
+            }
+            row.appendChild(right);
+            admTop.appendChild(row);
+          });
+        }
+
+        const admOrd = document.getElementById("admOrderList");
+        if (!store.orders.length) {
+          admOrd.innerHTML = '<p style="color: var(--muted); font-size: 0.88rem;">ยังไม่มีออเดอร์</p>';
+        } else {
+          admOrd.innerHTML = "";
+          store.orders.forEach(function (o) {
+            const row = document.createElement("div");
+            row.className = "order-card " + (o.done ? "done-card" : "");
+            row.innerHTML =
+              "<div>" +
+                "<strong>" + o.code + "</strong> • " + o.item + " (x" + o.qty + ") = <strong>฿" + o.total + "</strong>" +
+                '<div style="font-size: 0.82rem; color: var(--muted);">UID: ' + o.uid + " • ติดต่อ: " + maskPhonesInString(o.contact) + " • " + o.payLabel + "</div>" +
+              "</div>";
+            const right = document.createElement("div");
+            if (o.done) {
+              right.innerHTML = '<span class="badge b-ok">ทำแล้ว</span>';
+            } else {
+              const b = document.createElement("button");
+              b.type = "button";
+              b.className = "btn btn-pink btn-sm";
+              b.textContent = "ทำแล้ว (จัดส่งเสร็จ)";
+              b.addEventListener("click", function () {
+                o.done = true;
+                saveAndSync();
+                toast("ทำรายการออเดอร์ " + o.code + " เสร็จแล้ว");
+                render();
+              });
+              right.appendChild(b);
+            }
+            row.appendChild(right);
+            admOrd.appendChild(row);
+          });
+        }
+      }
+
+      function renderCodesAndPromos() {
+        const gBox = document.getElementById("giftCodeListBox");
+        if (!store.giftCodes.length) {
+          gBox.innerHTML = '<div style="font-size:0.85rem; color:var(--muted);">ยังไม่มีโค้ดเติมเงิน</div>';
+        } else {
+          gBox.innerHTML = "";
+          store.giftCodes.forEach(function (g, idx) {
+            const left = Math.max(0, g.maxUses - g.usedBy.length);
+            const row = document.createElement("div");
+            row.className = "order-card";
+            row.innerHTML =
+              "<div>" +
+                "โค้ดเติมเงิน: <strong>" + g.code + "</strong> • มูลค่า <strong>฿" + g.amt + "</strong>" +
+                '<div style="font-size:0.78rem; color:var(--muted);">ใช้ไปแล้ว ' + g.usedBy.length + "/" + g.maxUses + " ครั้ง (เหลือ " + left + " สิทธิ์)</div>" +
+              "</div>";
+            const del = document.createElement("button");
+            del.type = "button";
+            del.className = "btn btn-outline btn-sm";
+            del.textContent = "ลบโค้ด";
+            del.addEventListener("click", function () {
+              store.giftCodes.splice(idx, 1);
+              saveAndSync();
+              toast("ลบโค้ดเติมเงิน " + g.code + " แล้ว");
+              render();
+            });
+            row.appendChild(del);
+            gBox.appendChild(row);
+          });
+        }
+
+        const box = document.getElementById("promoListBox");
+        if (!store.promos.length) {
+          box.innerHTML = '<div style="font-size:0.85rem; color:var(--muted);">ยังไม่มีโค้ดส่วนลด</div>';
+        } else {
+          box.innerHTML = "";
+          store.promos.forEach(function (pr, idx) {
+            const row = document.createElement("div");
+            row.className = "order-card";
+            row.innerHTML = "<div>โค้ดส่วนลด: <strong>" + pr.code + "</strong> • ลด <strong>฿" + pr.off + "</strong></div>";
+            const del = document.createElement("button");
+            del.type = "button";
+            del.className = "btn btn-outline btn-sm";
+            del.textContent = "ลบโค้ด";
+            del.addEventListener("click", function () {
+              store.promos.splice(idx, 1);
+              saveAndSync();
+              toast("ลบโค้ดส่วนลด " + pr.code + " แล้ว");
+              render();
+            });
+            row.appendChild(del);
+            box.appendChild(row);
+          });
+        }
+      }
+
+      function renderAdminTables() {
+        const pBody = document.getElementById("admProdBody");
+        const sBody = document.getElementById("admSaleBody");
+        pBody.innerHTML = "";
+        sBody.innerHTML = "";
+
+        store.products.forEach(function (p, idx) {
+          const hasSale = p.salePrice && p.salePrice > 0 && p.salePrice < p.price;
+
+          const tr = document.createElement("tr");
+          tr.innerHTML =
+            "<td><strong>" + p.name + '</strong><br><small style="color:var(--muted);">' + p.cat + "</small></td>" +
+            "<td><strong>฿" + getEffectivePrice(p) + "</strong></td>" +
+            "<td><strong>" + p.stock + "</strong></td>";
+
+          const tdAct = document.createElement("td");
+          const ctrlBox = document.createElement("div");
+          ctrlBox.style.display = "flex";
+          ctrlBox.style.gap = "4px";
+          ctrlBox.style.flexWrap = "wrap";
+          ctrlBox.style.alignItems = "center";
+
+          const m1 = document.createElement("button");
+          m1.type = "button";
+          m1.className = "btn btn-soft btn-sm";
+          m1.textContent = "-1";
+          m1.addEventListener("click", function () {
+            p.stock = Math.max(0, p.stock - 1);
+            saveAndSync();
+            render();
+          });
+
+          const p5 = document.createElement("button");
+          p5.type = "button";
+          p5.className = "btn btn-pink btn-sm";
+          p5.textContent = "+5";
+          p5.addEventListener("click", function () {
+            p.stock += 5;
+            saveAndSync();
+            render();
+          });
+
+          const addAmtInput = document.createElement("input");
+          addAmtInput.type = "number";
+          addAmtInput.min = "1";
+          addAmtInput.placeholder = "+สต็อก";
+          addAmtInput.className = "stock-input";
+
+          const addCustomBtn = document.createElement("button");
+          addCustomBtn.type = "button";
+          addCustomBtn.className = "btn btn-pink btn-sm";
+          addCustomBtn.textContent = "เติม";
+          addCustomBtn.addEventListener("click", function () {
+            const val = Number(addAmtInput.value);
+            if (!val || val <= 0) {
+              toast("ใส่จำนวนที่ต้องการเติมก่อนครับ");
+              return;
+            }
+            p.stock += val;
+            saveAndSync();
+            toast("เติมสต็อก " + p.name + " +" + val + " ชิ้นแล้ว");
+            render();
+          });
+
+          ctrlBox.appendChild(m1);
+          ctrlBox.appendChild(p5);
+          ctrlBox.appendChild(addAmtInput);
+          ctrlBox.appendChild(addCustomBtn);
+          tdAct.appendChild(ctrlBox);
+
+          const tdDel = document.createElement("td");
+          const toggleBtn = document.createElement("button");
+          toggleBtn.type = "button";
+          toggleBtn.className = "btn btn-soft btn-sm";
+          toggleBtn.textContent = p.active !== false ? "ปิดขาย" : "เปิดขาย";
+          toggleBtn.style.marginRight = "4px";
+          toggleBtn.addEventListener("click", function () {
+            p.active = p.active === false ? true : false;
+            saveAndSync();
+            render();
+          });
+
+          const del = document.createElement("button");
+          del.type = "button";
+          del.className = "btn btn-outline btn-sm";
+          del.textContent = "ลบ";
+          del.addEventListener("click", function () {
+            store.products.splice(idx, 1);
+            saveAndSync();
+            toast("ลบสินค้าแล้วครับ");
+            render();
+          });
+          tdDel.appendChild(toggleBtn);
+          tdDel.appendChild(del);
+
+          tr.appendChild(tdAct);
+          tr.appendChild(tdDel);
+          pBody.appendChild(tr);
+
+          const trSale = document.createElement("tr");
+          trSale.innerHTML =
+            "<td><strong>" + p.name + "</strong></td>" +
+            "<td>฿" + p.price + "</td>" +
+            "<td>" + (hasSale ? '<span class="badge b-ok">ลดเหลือ ฿' + p.salePrice + "</span>" : '<span style="color:var(--muted);">ราคาปกติ</span>') + "</td>";
+
+          const tdSaleCtrl = document.createElement("td");
+          const saleBox = document.createElement("div");
+          saleBox.style.display = "flex";
+          saleBox.style.gap = "4px";
+          saleBox.style.flexWrap = "wrap";
+          saleBox.style.alignItems = "center";
+
+          const saleInput = document.createElement("input");
+          saleInput.type = "number";
+          saleInput.min = "0";
+          saleInput.placeholder = "ราคาลด";
+          saleInput.value = p.salePrice > 0 ? String(p.salePrice) : "";
+          saleInput.className = "stock-input";
+
+          const saleBtn = document.createElement("button");
+          saleBtn.type = "button";
+          saleBtn.className = "btn btn-pink btn-sm";
+          saleBtn.textContent = "ตั้งราคาลด";
+          saleBtn.addEventListener("click", function () {
+            const sp = Number(saleInput.value);
+            p.salePrice = sp > 0 && sp < p.price ? sp : 0;
+            saveAndSync();
+            toast(p.salePrice > 0 ? "ตั้งราคาลด " + p.name + " เหลือ ฿" + p.salePrice + " แล้ว" : "ยกเลิกลดราคา " + p.name + " แล้ว");
+            render();
+          });
+
+          const clearOneBtn = document.createElement("button");
+          clearOneBtn.type = "button";
+          clearOneBtn.className = "btn btn-outline btn-sm";
+          clearOneBtn.textContent = "ยกเลิกลด";
+          clearOneBtn.addEventListener("click", function () {
+            p.salePrice = 0;
+            saveAndSync();
+            render();
+          });
+
+          saleBox.appendChild(saleInput);
+          saleBox.appendChild(saleBtn);
+          saleBox.appendChild(clearOneBtn);
+          tdSaleCtrl.appendChild(saleBox);
+          trSale.appendChild(tdSaleCtrl);
+          sBody.appendChild(trSale);
+        });
+
+        const mBody = document.getElementById("admMemBody");
+        if (!store.users.length) {
+          mBody.innerHTML = '<tr><td colspan="5" style="color:var(--muted);">ยังไม่มีสมาชิกสมัครเข้ามา</td></tr>';
+        } else {
+          mBody.innerHTML = "";
+          store.users.forEach(function (u) {
+            const tr = document.createElement("tr");
+            tr.innerHTML =
+              "<td><strong>" + u.user + "</strong></td>" +
+              "<td>" + (u.email || "-") + "</td>" +
+              "<td>" + (u.role === "admin" ? '<span class="badge b-ok">แอดมิน</span>' : '<span class="badge b-wait">ลูกค้า</span>') + "</td>" +
+              "<td>฿" + u.credit + "</td>";
+
+            const td = document.createElement("td");
+            const actWrap = document.createElement("div");
+            actWrap.style.display = "flex";
+            actWrap.style.gap = "4px";
+            actWrap.style.flexWrap = "wrap";
+
+            const b100 = document.createElement("button");
+            b100.type = "button";
+            b100.className = "btn btn-pink btn-sm";
+            b100.textContent = "+100฿";
+            b100.addEventListener("click", function () {
+              u.credit += 100;
+              saveAndSync();
+              toast("เพิ่ม 100 เครดิตให้ " + u.user + " แล้ว");
+              render();
+            });
+
+            const bZero = document.createElement("button");
+            bZero.type = "button";
+            bZero.className = "btn btn-outline btn-sm";
+            bZero.textContent = "ล้างเครดิต";
+            bZero.addEventListener("click", function () {
+              u.credit = 0;
+              saveAndSync();
+              toast("ล้างเครดิตของ " + u.user + " แล้ว");
+              render();
+            });
+
+            const roleBtn = document.createElement("button");
+            roleBtn.type = "button";
+            roleBtn.className = "btn btn-soft btn-sm";
+            roleBtn.textContent = u.role === "admin" ? "ตั้งเป็นลูกค้า" : "ตั้งเป็นแอดมิน";
+            roleBtn.addEventListener("click", function () {
+              u.role = u.role === "admin" ? "member" : "admin";
+              saveAndSync();
+              toast("เปลี่ยนสิทธิ์ " + u.user + " เรียบร้อย");
+              render();
+            });
+
+            actWrap.appendChild(b100);
+            actWrap.appendChild(bZero);
+            actWrap.appendChild(roleBtn);
+            td.appendChild(actWrap);
+            tr.appendChild(td);
+            mBody.appendChild(tr);
+          });
+        }
+      }
+
+      function addStockAll(delta) {
+        store.products.forEach(function (item) {
+          item.stock = Math.max(0, Number(item.stock || 0) + delta);
+        });
+        saveAndSync();
+        toast("เติมสต็อกสินค้าทุกรายการ +" + delta + " ชิ้นแล้วครับ");
+        render();
+      }
+
+      function discountAllByPercent(pct) {
+        store.products.forEach(function (item) {
+          item.salePrice = Math.max(1, Math.round(item.price * (1 - pct / 100)));
+        });
+        saveAndSync();
+        toast("ลดราคาสินค้าทุกรายการ -" + pct + "% แล้วครับ");
+        render();
+      }
+
+      function clearDiscountAll() {
+        store.products.forEach(function (item) {
+          item.salePrice = 0;
+        });
+        saveAndSync();
+        toast("ยกเลิกลดราคาสินค้าทุกรายการแล้วครับ");
+        render();
+      }
+
+      function render() {
+        ensureValidSession();
+        renderStoreConfig();
+        renderAuth();
+        renderCats();
+        renderProducts();
+        renderAutoStatsAndOrders();
+        renderCodesAndPromos();
+        renderAdminTables();
+      }
+
+      document.getElementById("cfgPayment").addEventListener("input", updateBlurPreviews);
+      document.getElementById("cfgLine").addEventListener("input", updateBlurPreviews);
+
+      document.getElementById("goLogo").addEventListener("click", function () { switchView("shop"); });
+      document.querySelectorAll("[data-view]").forEach(function (el) {
+        el.addEventListener("click", function () {
+          switchView(el.getAttribute("data-view"));
+        });
+      });
+
+      document.getElementById("openAdminBtn").addEventListener("click", function () {
+        switchView("admin");
+      });
+
+      document.getElementById("refreshCentralBtn").addEventListener("click", function () {
+        pullCentral(true);
+      });
+
+      document.getElementById("quickGoProdBtn").addEventListener("click", function () { switchAdminTab("prod"); });
+      document.getElementById("quickGoCodesBtn").addEventListener("click", function () { switchAdminTab("codes"); });
+      document.getElementById("quickGoQrBtn").addEventListener("click", function () { switchAdminTab("cfg"); });
+      document.getElementById("bulkAdd10DashBtn").addEventListener("click", function () { addStockAll(10); });
+
+      document.getElementById("saleAll10Btn").addEventListener("click", function () { discountAllByPercent(10); });
+      document.getElementById("saleAll20Btn").addEventListener("click", function () { discountAllByPercent(20); });
+      document.getElementById("saleAll30Btn").addEventListener("click", function () { discountAllByPercent(30); });
+      document.getElementById("saleAll50Btn").addEventListener("click", function () { discountAllByPercent(50); });
+      document.getElementById("clearSaleAllBtn").addEventListener("click", function () { clearDiscountAll(); });
+      document.getElementById("bulkAdd1Btn").addEventListener("click", function () { addStockAll(1); });
+      document.getElementById("bulkAdd5Btn").addEventListener("click", function () { addStockAll(5); });
+      document.getElementById("bulkAdd10Btn").addEventListener("click", function () { addStockAll(10); });
+      document.getElementById("bulkAdd50Btn").addEventListener("click", function () { addStockAll(50); });
+
+      document.getElementById("cleanDoneTopupBtn").addEventListener("click", function () {
+        store.topups = store.topups.filter(function (t) { return !t.done; });
+        saveAndSync();
+        toast("ล้างคำขอเติมเครดิตที่ทำแล้วเรียบร้อย");
+        render();
+      });
+
+      document.getElementById("cleanDoneOrderBtn").addEventListener("click", function () {
+        store.orders = store.orders.filter(function (o) { return !o.done; });
+        saveAndSync();
+        toast("ล้างออเดอร์ที่ทำแล้วเรียบร้อย");
+        render();
+      });
+
+      document.getElementById("redeemCodeBtn").addEventListener("click", function () {
+        if (!store.currentUser) {
+          toast("กรุณาเข้าสู่ระบบหรือสมัครสมาชิกก่อนกรอกโค้ดครับ");
+          openAuthModal("login");
+          return;
+        }
+        const codeInput = document.getElementById("redeemCodeInput").value.trim().toUpperCase();
+        if (!codeInput) {
+          toast("กรุณากรอกโค้ดก่อนครับ (ไม่ใส่โค้ดจะไม่ได้รับเงิน)");
+          return;
+        }
+        const foundCode = store.giftCodes.find(function (g) { return g.code === codeInput; });
+        if (!foundCode) {
+          toast("ไม่พบโค้ดนี้ หรือกรอกโค้ดไม่ถูกต้องครับ");
+          return;
+        }
+        if (foundCode.usedBy.length >= foundCode.maxUses) {
+          toast("โค้ดนี้ถูกใช้งานครบจำนวนสิทธิ์แล้วครับ");
+          return;
+        }
+        if (foundCode.usedBy.includes(store.currentUser)) {
+          toast("บัญชีของคุณใช้โค้ดนี้ไปแล้วครับ");
+          return;
+        }
+
+        const mem = getCurrentUserObj();
+        if (!mem) return;
+        mem.credit += Number(foundCode.amt || 0);
+        foundCode.usedBy.push(store.currentUser);
+        saveAndSync();
+
+        document.getElementById("redeemCodeInput").value = "";
+        toast("กรอกโค้ดสำเร็จ! ได้รับเงินเข้ากระเป๋า ฿" + foundCode.amt + " ทันทีครับ");
+        render();
+      });
+
+      document.getElementById("addGiftCodeBtn").addEventListener("click", function () {
+        const code = document.getElementById("giftCodeInput").value.trim().toUpperCase();
+        const amt = Number(document.getElementById("giftAmtInput").value);
+        const maxUses = Math.max(1, Number(document.getElementById("giftLimitInput").value) || 1);
+        if (!code || !amt || amt <= 0) {
+          toast("กรอกรหัสโค้ดและจำนวนเงินให้ครบครับ");
+          return;
+        }
+        store.giftCodes = store.giftCodes.filter(function (g) { return g.code !== code; });
+        store.giftCodes.unshift({
+          code: code,
+          amt: amt,
+          maxUses: maxUses,
+          usedBy: []
+        });
+        saveAndSync();
+        document.getElementById("giftCodeInput").value = "";
+        document.getElementById("giftAmtInput").value = "";
+        document.getElementById("giftLimitInput").value = "1";
+        toast("สร้างโค้ดเติมเงิน " + code + " มูลค่า ฿" + amt + " เรียบร้อย");
+        render();
+      });
+
+      document.getElementById("adminQrFileInput").addEventListener("change", function (e) {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function () {
+          const img = new Image();
+          img.onload = function () {
+            const canvas = document.createElement("canvas");
+            const scale = Math.min(1, 500 / Math.max(img.width, img.height));
+            canvas.width = Math.max(1, Math.round(img.width * scale));
+            canvas.height = Math.max(1, Math.round(img.height * scale));
+            canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+            store.config.qrImage = canvas.toDataURL("image/png");
+            saveAndSync();
+            toast("บันทึกรูป QR Code ร้านเรียบร้อยแล้วครับ");
+            renderStoreConfig();
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+
+      document.getElementById("removeAdminQrBtn").addEventListener("click", function () {
+        store.config.qrImage = "";
+        document.getElementById("adminQrFileInput").value = "";
+        saveAndSync();
+        toast("ลบรูป QR Code แล้วครับ");
+        renderStoreConfig();
+      });
+
+      document.getElementById("addPromoBtn").addEventListener("click", function () {
+        const code = document.getElementById("promoCodeInput").value.trim().toUpperCase();
+        const off = Number(document.getElementById("promoOffInput").value);
+        if (!code || !off || off <= 0) {
+          toast("กรอกรหัสโค้ดและส่วนลดให้ครบครับ");
+          return;
+        }
+        store.promos = store.promos.filter(function (x) { return x.code !== code; });
+        store.promos.unshift({ code: code, off: off });
+        saveAndSync();
+        document.getElementById("promoCodeInput").value = "";
+        document.getElementById("promoOffInput").value = "";
+        toast("เพิ่มโค้ดส่วนลด " + code + " ลด ฿" + off + " แล้ว");
+        render();
+      });
+
+      document.getElementById("saveStoreCfgBtn").addEventListener("click", function () {
+        store.config.ticker = document.getElementById("cfgTicker").value.trim() || defaultData.config.ticker;
+        store.config.heroTitle = document.getElementById("cfgHeroTitle").value.trim() || defaultData.config.heroTitle;
+        store.config.heroSub = document.getElementById("cfgHeroSub").value.trim() || defaultData.config.heroSub;
+        store.config.payment = maskPhonesInString(document.getElementById("cfgPayment").value.trim() || defaultData.config.payment);
+        store.config.line = maskPhonesInString(document.getElementById("cfgLine").value.trim() || defaultData.config.line);
+        store.config.fb = document.getElementById("cfgFb").value.trim() || defaultData.config.fb;
+        saveAndSync();
+        toast("บันทึกการตั้งค่าร้านและเบลอเบอร์อัตโนมัติ (098***3840) เรียบร้อยครับ");
+        render();
+      });
+
+      document.getElementById("openQrStepBtn").addEventListener("click", function () {
+        const amt = Number(document.getElementById("topupAmt").value);
+        if (!amt || amt < 10) {
+          toast("กรุณากรอกจำนวนเงินขั้นต่ำ 10 บาทครับ");
+          return;
+        }
+        document.getElementById("qrPayAmountText").textContent = "฿" + amt.toLocaleString();
+        document.getElementById("qrPayAccountText").textContent = maskPhonesInString(store.config.payment);
+        const qrBox = document.getElementById("qrModalContent");
+        if (store.config.qrImage) {
+          qrBox.innerHTML =
+            '<img src="' + store.config.qrImage + '" class="qr-img" alt="QR Code รับเงิน" />' +
+            '<div style="font-size:0.82rem; font-weight:700; color:var(--pink-dark);">สแกน QR Code ด้านบนแล้วยอดโอน ฿' + amt.toLocaleString() + "</div>";
+        } else {
+          qrBox.innerHTML =
+            '<div style="padding: 16px 8px; color: var(--muted); font-size: 0.88rem;">' +
+              "แอดมินยังไม่ได้อัปโหลดรูป QR Code<br>กรุณาโอนไปที่: <strong>" + maskPhonesInString(store.config.payment) + "</strong>" +
+            "</div>";
+        }
+        openModal("qrPayModal");
+      });
+
+      document.getElementById("qrDoneProceedBtn").addEventListener("click", function () {
+        closeModal("qrPayModal");
+        document.getElementById("slipFileInput").click();
+      });
+
+      document.getElementById("slipFileInput").addEventListener("change", function (e) {
+        const file = e.target.files && e.target.files[0];
+        verifyStrictSlipFile(file);
+      });
+
+      document.querySelectorAll("[data-close]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          closeModal(btn.getAttribute("data-close"));
+        });
+      });
+
+      document.getElementById("tabLoginBtn").addEventListener("click", function () { setAuthMode("login"); });
+      document.getElementById("tabRegBtn").addEventListener("click", function () { setAuthMode("register"); });
+
+      document.getElementById("doRegBtn").addEventListener("click", function () {
+        const name = document.getElementById("regName").value.trim();
+        const email = document.getElementById("regEmail").value.trim().toLowerCase();
+        const pass = document.getElementById("regPass").value.trim();
+        const pass2 = document.getElementById("regPass2").value.trim();
+
+        if (!name || !email || !pass || !pass2) {
+          toast("กรุณากรอกชื่อ อีเมล รหัสผ่าน และยืนยันรหัสผ่านให้ครบครับ");
+          return;
+        }
+        if (email.indexOf("@") === -1 || email.indexOf(".") === -1) {
+          toast("รูปแบบอีเมลไม่ถูกต้องครับ");
+          return;
+        }
+        if (pass !== pass2) {
+          toast("รหัสผ่านและยืนยันรหัสผ่านไม่ตรงกันครับ");
+          return;
+        }
+        if (store.users.some(function (x) { return x.user.toLowerCase() === name.toLowerCase(); })) {
+          toast("ชื่อผู้ใช้นี้มีคนใช้แล้วครับ");
+          return;
+        }
+        if (store.users.some(function (x) { return (x.email || "").toLowerCase() === email; })) {
+          toast("อีเมลนี้สมัครสมาชิกไปแล้วครับ");
+          return;
+        }
+
+        store.users.push({
+          user: name,
+          email: email,
+          pass: pass,
+          role: "member",
+          credit: 0
+        });
+        store.currentUser = name;
+        writePersistedUser(name);
+        saveAndSync();
+
+        document.getElementById("regName").value = "";
+        document.getElementById("regEmail").value = "";
+        document.getElementById("regPass").value = "";
+        document.getElementById("regPass2").value = "";
+        closeModal("authModal");
+        toast("สมัครสมาชิกสำเร็จ ยินดีต้อนรับคุณ " + name + " ครับ");
+        render();
+      });
+
+      document.getElementById("doLoginBtn").addEventListener("click", function () {
+        const id = document.getElementById("loginId").value.trim().toLowerCase();
+        const pass = document.getElementById("loginPass").value.trim();
+        if (!id || !pass) {
+          toast("กรุณากรอกชื่อผู้ใช้หรืออีเมล และรหัสผ่านครับ");
+          return;
+        }
+        const found = store.users.find(function (x) {
+          const matchUser = x.user.toLowerCase() === id;
+          const matchEmail = (x.email || "").toLowerCase() === id;
+          return (matchUser || matchEmail) && x.pass === pass;
+        });
+        if (!found) {
+          toast("ชื่อผู้ใช้/อีเมล หรือรหัสผ่านไม่ถูกต้องครับ");
+          return;
+        }
+
+        store.currentUser = found.user;
+        writePersistedUser(found.user);
+        saveAndSync();
+
+        document.getElementById("loginId").value = "";
+        document.getElementById("loginPass").value = "";
+        closeModal("authModal");
+
+        if (found.role === "admin") {
+          toast("เข้าสู่ระบบแอดมิน " + found.user + " สำเร็จ");
+          switchView("admin");
+        } else {
+          toast("เข้าสู่ระบบลูกค้า " + found.user + " สำเร็จครับ");
+          switchView("shop");
+        }
+      });
+
+      document.getElementById("sendTopupBtn").addEventListener("click", function () {
+        if (!store.currentUser) {
+          toast("กรุณาเข้าสู่ระบบหรือสมัครสมาชิกก่อนครับ");
+          openAuthModal("login");
+          return;
+        }
+        const amt = Number(document.getElementById("topupAmt").value);
+        if (!amt || amt < 10) {
+          toast("กรอกจำนวนเงินขั้นต่ำ 10 บาทครับ");
+          return;
+        }
+        if (!store.verifiedSlip) {
+          toast("กรุณาแนบรูปภาพสลิปใหม่ที่ผ่านการตรวจสอบก่อนครับ");
+          return;
+        }
+        if (store.usedSlipHashes.includes(store.verifiedSlip.sha256)) {
+          toast("สลิปนี้ถูกใช้งานไปแล้ว ห้ามใช้สลิปซ้ำครับ");
+          store.verifiedSlip = null;
+          return;
+        }
+
+        store.usedSlipHashes.push(store.verifiedSlip.sha256);
+        store.usedVisualHashes.push(store.verifiedSlip.visualHash);
+
+        store.topups.unshift({
+          user: store.currentUser,
+          amt: amt,
+          note: "สลิปใหม่ (" + store.verifiedSlip.fileTime + ")",
+          slipImage: store.verifiedSlip.imageData,
+          done: false
+        });
+        saveAndSync();
+
+        store.verifiedSlip = null;
+        document.getElementById("topupAmt").value = "10";
+        document.getElementById("slipFileInput").value = "";
+        document.getElementById("slipCheckStatus").innerHTML = "";
+        document.getElementById("slipPreviewImg").style.display = "none";
+
+        toast("ส่งรูปสลิปและคำขอเติมเครดิตเรียบร้อย รอแอดมินอนุมัติครับ");
+        render();
+      });
+
+      document.getElementById("confirmBuyBtn").addEventListener("click", function () {
+        const prod = store.products.find(function (x) { return x.id === store.buyingId; });
+        if (!prod || prod.stock <= 0) return;
+
+        const uid = document.getElementById("buyUid").value.trim();
+        const qty = Number(document.getElementById("buyQty").value);
+        const promoCode = document.getElementById("buyPromo").value.trim().toUpperCase();
+        const pay = document.getElementById("buyPay").value;
+        const contact = document.getElementById("buyContact").value.trim();
+
+        if (!uid || !contact || !qty || qty < 1 || qty > prod.stock) {
+          toast("กรอก UID ช่องทางติดต่อ และจำนวนให้ถูกต้องครับ");
+          return;
+        }
+
+        let total = getEffectivePrice(prod) * qty;
+        if (promoCode) {
+          const pr = store.promos.find(function (x) { return x.code === promoCode; });
+          if (pr) {
+            total = Math.max(0, total - Number(pr.off || 0));
+          } else {
+            toast("ไม่พบโค้ดส่วนลด " + promoCode + " ครับ");
+            return;
+          }
+        }
+
+        if (pay === "credit") {
+          const mem = getCurrentUserObj();
+          if (!mem) {
+            toast("กรุณาเข้าสู่ระบบก่อนชำระด้วยเครดิตครับ");
+            openAuthModal("login");
+            return;
+          }
+          if (mem.credit < total) {
+            toast("เครดิตไม่พอ (ต้องใช้ ฿" + total + ") กรุณาเติมเครดิตครับ");
+            return;
+          }
+          mem.credit -= total;
+        }
+
+        prod.stock -= qty;
+        const code = "ART-" + Math.floor(100000 + Math.random() * 900000);
+        store.orders.unshift({
+          code: code,
+          item: prod.name,
+          qty: qty,
+          total: total,
+          uid: uid,
+          contact: contact,
+          buyer: store.currentUser || "ลูกค้าทั่วไป",
+          payLabel: pay === "credit" ? "หักเครดิตแล้ว" : "รอโอน/แจ้งแอดมิน",
+          done: false
+        });
+
+        saveAndSync();
+        document.getElementById("buyUid").value = "";
+        document.getElementById("buyContact").value = "";
+        document.getElementById("buyPromo").value = "";
+        closeModal("buyModal");
+        toast("สั่งซื้อสำเร็จ เลขออเดอร์ " + code);
+        switchView("orders");
+      });
+
+      document.querySelectorAll("[data-atab]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          switchAdminTab(btn.getAttribute("data-atab"));
+        });
+      });
+
+      document.getElementById("admAddBtn").addEventListener("click", function () {
+        const name = document.getElementById("admName").value.trim();
+        const cat = document.getElementById("admCat").value.trim() || "ทั่วไป";
+        const price = Number(document.getElementById("admPrice").value);
+        const salePrice = Number(document.getElementById("admSalePrice").value) || 0;
+        const stock = Number(document.getElementById("admStock").value);
+        if (!name || !price || price <= 0 || Number.isNaN(stock) || stock < 0) {
+          toast("กรอกชื่อ หมวดหมู่ ราคา และสต็อกให้ครบครับ");
+          return;
+        }
+        store.products.push({
+          id: Date.now(),
+          cat: cat,
+          name: name,
+          price: price,
+          salePrice: salePrice > 0 && salePrice < price ? salePrice : 0,
+          stock: stock,
+          active: true
+        });
+        saveAndSync();
+        document.getElementById("admName").value = "";
+        document.getElementById("admCat").value = "";
+        document.getElementById("admPrice").value = "";
+        document.getElementById("admSalePrice").value = "";
+        document.getElementById("admStock").value = "";
+        toast("เพิ่มสินค้าลงร้านแล้วครับ");
+        render();
+      });
+
+      render();
+      pullCentral(false);
+      if (FIREBASE_DB_URL) {
+        setInterval(function () { pullCentral(false); }, 5000);
+      }
+    })();
+  </script>
+</body>
+</html>
